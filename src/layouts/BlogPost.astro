@@ -6,6 +6,8 @@ import { tagSlug } from '../consts';
 interface Props {
 	id: string;
 	title: string;
+	// Optional subhed under the H1 (frontmatter `subtitle`).
+	subtitle?: string;
 	description: string;
 	pubDate: Date;
 	updatedDate?: Date;
@@ -19,6 +21,7 @@ interface Props {
 const {
 	id,
 	title,
+	subtitle,
 	description,
 	pubDate,
 	updatedDate,
@@ -54,7 +57,8 @@ const ogImage = image ?? `/og/${id}.png`;
 				)
 			}
 		</div>
-		<h1>{title}</h1>
+		<h1 class:list={{ 'has-subtitle': subtitle }}>{title}</h1>
+		{subtitle && <p class="subtitle">{subtitle}</p>}
 
 		<div class="body">
 			<slot />
@@ -107,6 +111,18 @@ const ogImage = image ?? `/og/${id}.png`;
 		letter-spacing: -0.02em;
 		line-height: 1.2;
 		margin: 0 0 28px;
+		text-wrap: pretty;
+	}
+
+	.post h1.has-subtitle {
+		margin-bottom: 12px;
+	}
+	.subtitle {
+		margin: 0 0 30px;
+		font-size: 20px;
+		line-height: 1.4;
+		letter-spacing: -0.01em;
+		color: var(--muted);
 		text-wrap: pretty;
 	}
 

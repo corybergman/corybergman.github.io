@@ -11,6 +11,8 @@ const blog = defineCollection({
 			title: z.string(),
 			// `description` doubles as the excerpt shown in the homepage feed.
 			description: z.string(),
+			// Optional subhed shown under the H1 on the post page only.
+			subtitle: z.string().optional(),
 			// Transform string to Date object
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),

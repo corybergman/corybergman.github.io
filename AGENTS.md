@@ -14,12 +14,15 @@ title: 'Post title'
 description: 'One-line summary — this is the excerpt shown in the homepage feed.'
 pubDate: 'Jul 19 2026'          # required. Format: MMM DD YYYY
 updatedDate: 'Jul 20 2026'      # optional
+subtitle: 'A subhed'            # optional — shown under the H1 on the post page only
 tags: ['media', 'mobile']       # optional — rendered as chips at the end of the post
 ---
 
 Body in Markdown.
 ```
 
+- `subtitle` is rendered by `src/layouts/BlogPost.astro` (`.subtitle`, under the H1). It is not used in feeds, OG cards or meta tags — those use `description`.
+- Dev gotcha: after adding a field to the schema in `src/content.config.ts`, the dev server can keep serving posts without it even after a restart. Stop it, delete `.astro/data-store.json` and `node_modules/.vite`, and start again. Production builds are unaffected.
 - `pubDate` controls sort order (newest first). It is required.
 - `description` is reused as the feed excerpt, so write it as a real teaser.
 - `tags` render as chips under the post and become RSS categories.

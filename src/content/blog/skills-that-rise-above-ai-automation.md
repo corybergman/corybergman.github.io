@@ -1,5 +1,6 @@
 ---
 title: "Skills that rise above AI automation"
+subtitle: "Lessons from local TV news about who survives AI"
 description: "Local TV news went from a dozen people to two or three. The skills that survived are a lesson for teams facing AI."
 pubDate: 'Nov 27 2026'
 tags: ['ai', 'media']
@@ -29,6 +30,6 @@ So what are the skills that survived?
 
 - **Hearing it from people:** There's a reason why anchors and reporters still have their jobs. Viewers want to hear the news from someone they know and trust. Automation can assemble a newscast, but it can't be accountable for one. And when the teleprompter dies in the middle of breaking news, it's a person who keeps talking.
 
-Global security isn't local TV, and no one knows whether AI will hit that hard. But the pressure is familiar: production crews were a cost to cut, and security teams are budgeted the same way. Local TV news had 25 years to adjust. Security teams won't get that long. Whatever happens, it's better to be prepared than surprised. Someone will still be sitting in that GSOC built for six, and it will be the person who learned to run the automation while everyone else was fighting it.
+Global security isn't local TV, and no one knows whether AI will hit that hard. But the pressure is familiar: production crews were a cost center, and security teams are budgeted the same way. Local TV news had 25 years to adjust. Security teams won't get that long. Whatever happens, it's better to be prepared than surprised. Someone will still be sitting in that GSOC built for six, and it will be the person who learned to run the automation while everyone else was fighting it.
 
 *Related: [Global security and risk teams are building their own tools with AI](/blog/global-security-and-corporate-risk-teams-are-building-their-own-tools-with-ai/)*
