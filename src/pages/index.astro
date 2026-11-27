@@ -6,13 +6,17 @@ import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_DESCRIPTION, postUrl } from '../consts';
 import portrait from '../assets/corybe_2026.jpg';
 import faceCrop from '../assets/headshot-2026.jpg';
-import { engagements } from '../lib/speaking';
+// Speaking card is commented out below (2026-11-27) — restore this import with it.
+// import { engagements } from '../lib/speaking';
 
 // Home page (redesigned 2026-09 from the Claude Design handoff in
 // ~/Documents/design_handoff_corybe_home/): a showcase up top — positioning,
 // then upcoming speaking events — with a condensed blog roll underneath. The
 // roll shows the newest RECENT_COUNT posts only; the archive lives on /writing/.
 // "Where I focus" was dropped 2026-10-08 (Cory's call).
+// 2026-11-27: the speaking card is commented out while there are no upcoming
+// events, and the newest post is showcased in its place as the "Latest post"
+// card; the roll below it carries the next RECENT_COUNT - 1 posts.
 const RECENT_COUNT = 5;
 
 // Phones get the About page's square face crop instead of the head-and-shoulders
@@ -26,7 +30,7 @@ const phonePortrait = await getImage({
 const posts = (await getCollection('blog'))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, RECENT_COUNT);
-
+const [featured, ...rest] = posts;
 ---
 
 <BaseLayout
@@ -77,6 +81,8 @@ const posts = (await getCollection('blog'))
 		</picture>
 	</section>
 
+	{/* Speaking card: commented out 2026-11-27 while there are no upcoming events.
+	    To bring it back, uncomment this block and the `engagements` import above.
 	<section class="speaking">
 		<p class="eyebrow tight">Upcoming speaking events</p>
 		<ul class="events">
@@ -103,13 +109,36 @@ const posts = (await getCollection('blog'))
 			<a href="/speaking" class="link">Learn more about speaking →</a>
 		</div>
 	</section>
+	*/}
+
+	{
+		featured && (
+			<section class="featured">
+				<p class="eyebrow featured-eyebrow">
+					<span>Latest post</span>
+					<span class="featured-date">
+						<FormattedDate date={featured.data.pubDate} />
+					</span>
+				</p>
+				<h2 class="featured-title">
+					<a href={postUrl(featured)}>{featured.data.title}</a>
+				</h2>
+				<p class="featured-excerpt">{featured.data.description}</p>
+				<div class="featured-links">
+					<a href={postUrl(featured)} class="link" aria-hidden="true" tabindex="-1">
+						Read the post →
+					</a>
+				</div>
+			</section>
+		)
+	}
 
 	<section class="writing">
 		<div class="writing-head">
-			<h2 class="eyebrow">Recent writing</h2>
+			<h2 class="eyebrow">More writing</h2>
 		</div>
 		{
-			posts.map((post) => (
+			rest.map((post) => (
 				<article class="post">
 					<p class="post-date">
 						<FormattedDate date={post.data.pubDate} />
@@ -230,7 +259,58 @@ const posts = (await getCollection('blog'))
 		display: block;
 	}
 
-	/* Speaking card --------------------------------------------------------- */
+	/* Latest-post card ------------------------------------------------------- */
+	/* The page's one enclosed block: same shell the speaking card uses, with a
+	   blue rule down the left edge to mark it as the lead item. */
+	.featured {
+		border: 1px solid var(--rule);
+		border-left: 3px solid var(--pine);
+		border-radius: 6px;
+		background: var(--card-bg);
+		padding: 34px 36px;
+	}
+	.featured-eyebrow {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px 14px;
+		align-items: baseline;
+		margin: 0 0 16px;
+	}
+	.featured-eyebrow > span:first-child {
+		color: var(--pine);
+	}
+	.featured-date {
+		font-size: 12.5px;
+		font-weight: 400;
+		letter-spacing: 0;
+		text-transform: none;
+		color: var(--faint);
+	}
+	.featured-title {
+		margin: 0;
+		font-size: clamp(25px, 3vw, 32px);
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		color: var(--ink);
+		text-wrap: pretty;
+	}
+	.featured-title a:hover {
+		color: var(--pine);
+	}
+	.featured-excerpt {
+		margin: 14px 0 0;
+		max-width: 62ch;
+		font-size: 17px;
+		line-height: 1.6;
+		color: var(--excerpt);
+		text-wrap: pretty;
+	}
+	.featured-links {
+		margin-top: 20px;
+	}
+
+	/* Speaking card (markup commented out above; styles kept for its return) -- */
 	.speaking {
 		border: 1px solid var(--rule);
 		border-radius: 6px;
@@ -354,7 +434,8 @@ const posts = (await getCollection('blog'))
 			object-position: 50% 50%;
 			border-radius: 10px;
 		}
-		.speaking {
+		.speaking,
+		.featured {
 			padding: 26px 22px;
 		}
 		.post {
