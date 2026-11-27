@@ -1,7 +1,7 @@
 ---
 title: "Skills that rise above AI automation"
 subtitle: "Lessons from local TV news about who survives AI"
-description: "Local TV news went from a dozen people to two or three. The skills that survived are a lesson for teams facing AI."
+description: "Local TV news went from a dozen production people to two or three. The skills that survived are a lesson for teams facing AI."
 pubDate: 'Nov 27 2026'
 cover: '../../assets/posts/tv-control-room.webp'
 coverAlt: 'Illustration of a lone producer at the desk of a TV control room built for a full crew, facing a wall of monitors with empty chairs on either side.'
