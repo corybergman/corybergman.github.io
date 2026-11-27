@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { getImage } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_DESCRIPTION, postUrl } from '../consts';
@@ -114,6 +114,16 @@ const [featured, ...rest] = posts;
 	{
 		featured && (
 			<section class="featured">
+				{featured.data.cover && (
+					<a href={postUrl(featured)} class="featured-cover" aria-hidden="true" tabindex="-1">
+						<Image
+							src={featured.data.cover}
+							alt={featured.data.coverAlt ?? ''}
+							widths={[640, 1280]}
+							sizes="(max-width: 700px) 100vw, 640px"
+						/>
+					</a>
+				)}
 				<p class="eyebrow featured-eyebrow">
 					<span>Latest post</span>
 					<span class="featured-date">
@@ -268,6 +278,20 @@ const [featured, ...rest] = posts;
 		border-radius: 6px;
 		background: var(--card-bg);
 		padding: 34px 36px;
+	}
+	/* Cover image, when the post has one: full bleed across the top of the
+	   card, pulled out over the card's padding. */
+	.featured-cover {
+		display: block;
+		margin: -34px -36px 28px;
+		border-radius: 5px 5px 0 0;
+		overflow: hidden;
+	}
+	.featured-cover img {
+		display: block;
+		width: 100%;
+		height: auto;
+		filter: var(--photo-filter);
 	}
 	.featured-eyebrow {
 		display: flex;
@@ -437,6 +461,9 @@ const [featured, ...rest] = posts;
 		.speaking,
 		.featured {
 			padding: 26px 22px;
+		}
+		.featured-cover {
+			margin: -26px -22px 22px;
 		}
 		.post {
 			grid-template-columns: 1fr;

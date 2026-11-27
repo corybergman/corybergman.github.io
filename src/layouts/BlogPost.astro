@@ -1,4 +1,6 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { tagSlug } from '../consts';
@@ -8,6 +10,9 @@ interface Props {
 	title: string;
 	// Optional subhed under the H1 (frontmatter `subtitle`).
 	subtitle?: string;
+	// Optional cover image under the headline (frontmatter `cover` / `coverAlt`).
+	cover?: ImageMetadata;
+	coverAlt?: string;
 	description: string;
 	pubDate: Date;
 	updatedDate?: Date;
@@ -22,6 +27,8 @@ const {
 	id,
 	title,
 	subtitle,
+	cover,
+	coverAlt = '',
 	description,
 	pubDate,
 	updatedDate,
@@ -59,6 +66,18 @@ const ogImage = image ?? `/og/${id}.png`;
 		</div>
 		<h1 class:list={{ 'has-subtitle': subtitle }}>{title}</h1>
 		{subtitle && <p class="subtitle">{subtitle}</p>}
+		{
+			cover && (
+				<Image
+					src={cover}
+					alt={coverAlt}
+					widths={[620, 1240]}
+					sizes="(max-width: 700px) 100vw, 620px"
+					class="cover"
+					loading="eager"
+				/>
+			)
+		}
 
 		<div class="body">
 			<slot />
@@ -124,6 +143,15 @@ const ogImage = image ?? `/og/${id}.png`;
 		letter-spacing: -0.01em;
 		color: var(--muted);
 		text-wrap: pretty;
+	}
+
+	.cover {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin: 0 0 32px;
+		border-radius: 8px;
+		filter: var(--photo-filter);
 	}
 
 	/* Post body — targets the rendered markdown. */

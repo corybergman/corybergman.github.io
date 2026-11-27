@@ -6,13 +6,18 @@ const blog = defineCollection({
 	// Load Markdown and MDX files in the `src/content/blog/` directory.
 	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
 	// Type-check frontmatter using a schema
-	schema: () =>
+	schema: ({ image: asset }) =>
 		z.object({
 			title: z.string(),
 			// `description` doubles as the excerpt shown in the homepage feed.
 			description: z.string(),
 			// Optional subhed shown under the H1 on the post page only.
 			subtitle: z.string().optional(),
+			// Optional cover image: a path relative to the post file, pointing into
+			// src/assets/posts/. Shown under the headline on the post page and in
+			// the home page's "Latest post" card. `coverAlt` is its alt text.
+			cover: asset().optional(),
+			coverAlt: z.string().optional(),
 			// Transform string to Date object
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
