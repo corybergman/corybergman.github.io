@@ -28,7 +28,7 @@ So what are the skills that survived?
 
 - **Clear communication:** Orchestration requires collaboration, which is fueled by strong communication skills and the ability to hold it together under pressure. People want to work with someone who makes it look effortless, rather than someone who turns every show into a train wreck.
 
-- **Hearing it from people:** There's a reason why anchors and reporters still have their jobs. Viewers want to hear the news from someone they know and trust. Automation can assemble a newscast, but it can't be accountable for one. And when the teleprompter dies in the middle of breaking news, it's a person who keeps talking.
+- **People you can trust:** There's a reason why anchors and reporters still have their jobs. Viewers want to hear the news from someone they know and trust. Automation can assemble a newscast, but it can't be accountable for one. And when the teleprompter dies in the middle of breaking news, it's a person who keeps talking.
 
 Global security isn't local TV, and no one knows whether AI will hit that hard. But the pressure is familiar: production crews were a cost center, and security teams are budgeted the same way. Local TV news had 25 years to adjust. Security teams won't get that long. Whatever happens, it's better to be prepared than surprised. Someone will still be sitting in that GSOC built for six, and it will be the person who learned to run the automation while everyone else was fighting it.
 
