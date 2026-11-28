@@ -55,6 +55,14 @@ const topics: Array<{ title: string; description: string }> = [
 			'Validating AI, evaluating security stacks and balancing AI and human work.',
 	},
 ];
+
+// Sample clip, linked as one text line under the pitch. (A click-to-play
+// embed was mocked up 2026-11-28 and dropped: the YouTube thumbnail is a slide.)
+const video = {
+	url: 'https://www.youtube.com/watch?v=YN01YIqFx70',
+	label: 'a clip from a July 2026 Global Security Briefing',
+	rest: ' on AI and national security',
+};
 // ─────────────────────────────────────────────────────────────────────────────
 ---
 
@@ -91,6 +99,9 @@ const topics: Array<{ title: string; description: string }> = [
 			team training, tailored to your audience and experience with AI.
 		</p>
 
+		<p class="pitch">
+			To see me in action, watch <a href={video.url}>{video.label}</a>{video.rest}.
+		</p>
 
 		<section class="topics">
 			<h2 class="section first">Topics</h2>
