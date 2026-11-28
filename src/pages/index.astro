@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { getImage, Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import Subscribe from '../components/Subscribe.astro';
 import { SITE_DESCRIPTION, postUrl } from '../consts';
 import portrait from '../assets/corybe_2026.jpg';
 import faceCrop from '../assets/headshot-2026.jpg';
@@ -166,6 +167,10 @@ const [featured, ...rest] = posts;
 			<a href="/writing/" class="link">Browse the full archive, back to 2011 →</a>
 		</div>
 	</section>
+
+	<div class="subscribe-wrap">
+		<Subscribe source="home" />
+	</div>
 </BaseLayout>
 
 <style>
@@ -420,6 +425,11 @@ const [featured, ...rest] = posts;
 	}
 	.archive-link {
 		padding-top: 26px;
+	}
+
+	/* Newsletter signup ----------------------------------------------------- */
+	.subscribe-wrap {
+		padding-top: 56px;
 	}
 
 	@media (max-width: 700px) {
