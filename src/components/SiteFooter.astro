@@ -51,7 +51,7 @@ const year = new Date().getFullYear();
 				{links.map((link) => (
 					<a href={link.href} rel="me noopener">
 						<svg
-							class="icon"
+							class:list={['icon', `icon--${link.icon}`]}
 							viewBox="0 0 24 24"
 							width="15"
 							height="15"
@@ -102,6 +102,13 @@ const year = new Date().getFullYear();
 	}
 	.social a:hover .icon {
 		opacity: 1;
+	}
+	/* Optical fix: the RSS glyph fills its whole 24×24 box and its weight sits
+	   in the bottom-left corner, so at full size it read as dropping below the
+	   other icons and made the "RSS" label look raised. The text was already on
+	   the same baseline; shrinking the mark and lifting it 1px evens it out. */
+	.icon--rss {
+		transform: translateY(-1px) scale(0.86);
 	}
 	.meta {
 		display: flex;
