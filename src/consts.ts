@@ -28,6 +28,13 @@ export function tagSlug(tag: string): string {
 		.replace(/^-+|-+$/g, '');
 }
 
+// Buttondown newsletter. The signup form posts here; the archive lives at `url`.
+export const NEWSLETTER = {
+	username: 'corybe',
+	url: 'https://buttondown.com/corybe',
+	subscribeAction: 'https://buttondown.com/api/emails/embed-subscribe/corybe',
+};
+
 // Social / nav links.
 export const SOCIAL = {
 	x: 'https://x.com/corybe',

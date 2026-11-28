@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import Subscribe from '../components/Subscribe.astro';
 import { tagSlug } from '../consts';
 
 interface Props {
@@ -94,6 +95,10 @@ const ogImage = image ?? `/og/${id}.png`;
 				</div>
 			)
 		}
+
+		<div class="subscribe-wrap">
+			<Subscribe source="post" />
+		</div>
 
 		<nav class="post-nav">
 			{
@@ -265,12 +270,16 @@ const ogImage = image ?? `/og/${id}.png`;
 		color: var(--pine-hover);
 	}
 
+	.subscribe-wrap {
+		margin-top: 48px;
+	}
+
 	.post-nav {
 		display: flex;
 		justify-content: space-between;
 		gap: 24px;
 		border-top: 1px solid var(--rule);
-		margin-top: 56px;
+		margin-top: 48px;
 		padding-top: 24px;
 		font-size: 14px;
 		color: var(--muted);

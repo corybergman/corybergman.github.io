@@ -6,6 +6,7 @@ import aboutMasthead from '../assets/masthead-about.jpg';
 import { companyUrl } from '../lib/companies';
 import { SOCIAL } from '../consts';
 import { pageCard } from '../lib/og-cards';
+import Subscribe from '../components/Subscribe.astro';
 
 // `detail` may contain HTML, so a role can link out — e.g. to a company page.
 const roles = [
@@ -114,10 +115,17 @@ const roles = [
 		<div class="elsewhere">
 			<a href={SOCIAL.email}>Email</a>
 		</div>
+
+		<div class="subscribe-wrap">
+			<Subscribe source="about" />
+		</div>
 	</div>
 </BaseLayout>
 
 <style>
+	.subscribe-wrap {
+		margin-top: 48px;
+	}
 	.about {
 		max-width: var(--content-max);
 		margin: 35px auto 0; /* matches the home hero top padding */
