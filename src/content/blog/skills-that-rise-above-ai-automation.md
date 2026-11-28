@@ -26,7 +26,7 @@ So what are the skills that survived?
 
 - **Storytellers with taste:** Taste is more than just style: it's knowing when something is good and how to get it there. A "good show" is not just a lack of errors, it's compelling television that shows up in the ratings. Newscasts can feel automatic – the same old stories with the same old lines – until that one story, that one shot, makes you feel something. The best producers and directors find those moments, engendering human emotion that automation alone fails to capture. For an analyst, it's the briefing that makes an executive care.
 
-- **Good judgment:** "News judgment" can be hard to define, but it's a combination of knowing what matters to your audience, prioritizing information and getting the facts right. Good producers can sniff out both a good lead story and when something is "too good to be true." They know when to take control from the automation, and they own the quality of the final product.
+- **Good judgment:** "News judgment" can be hard to define, but it's a combination of knowing what matters to your audience, prioritizing information and getting the facts right. Good producers can sniff out both a good lead story and when something is "too good to be true." They know when to take control from the automation, and they own the quality of the final product. News judgment has many parallels to risk judgment, which helps explain why so many former journalists work in risk intelligence.
 
 - **Clear communication:** Orchestration requires collaboration, which is fueled by strong communication skills and the ability to hold it together under pressure. People want to work with someone who makes it look effortless, rather than someone who turns every show into a train wreck.
 
