@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { companies, companyUrl, companyPlainText } from '../lib/companies';
+import { companies, companyUrl, companySummary } from '../lib/companies';
 import { pageCard } from '../lib/og-cards';
 import projectsMasthead from '../assets/masthead-projects.jpg';
 
@@ -277,8 +277,14 @@ const press: Entry[] = [
 								{item.date && <span class="entry-meta">{item.date}</span>}
 							</div>
 						</div>
+						{/* Capped at 280 chars server-side as well as clamped in CSS.
+						    The clamp only hides text, so without the cap the full
+						    description sat in the HTML, and the Breaking News one ends
+						    "last update on Dec. 31, 2016." Search engines read that as
+						    the page's date. 280 is well past two visible lines at
+						    --content-max, so the clamp still does the visible cut. */}
 						{item.description && (
-							<p class="entry-excerpt">{companyPlainText(item)}</p>
+							<p class="entry-excerpt">{companySummary(item, 280)}</p>
 						)}
 						<a href={companyUrl(item)} class="entry-more">
 							Read more →
