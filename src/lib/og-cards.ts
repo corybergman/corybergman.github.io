@@ -14,6 +14,7 @@ import { companies } from './companies';
 
 const standing = [
 	{ slug: 'about', title: 'About Cory Bergman' },
+	{ slug: 'newsletter', title: 'Get new posts by email' },
 	{ slug: 'projects', title: 'Companies, writing and press' },
 	{ slug: 'speaking', title: 'Speaking on AI and global security' },
 	{ slug: 'writing', title: 'Every post, back to 2011' },

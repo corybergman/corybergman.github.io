@@ -4,26 +4,39 @@
 // in a new tab so the reader keeps their place. Buttondown sends a
 // confirmation email (double opt-in) before anyone is added.
 //
-// Used at the end of every post (BlogPost.astro) and on About. It lives in
+// Used at the end of every post (BlogPost.astro), on About and Home, and in
+// its `bare` form (form only, no heading or pitch) on /newsletter. It lives in
 // the layout, not the post body, so it never appears in the RSS feed.
 import { NEWSLETTER } from '../consts';
 
 interface Props {
 	// Distinguishes the two placements in Buttondown's subscriber data.
 	source: string;
+	// Form only: the page supplies its own heading and pitch (/newsletter).
+	bare?: boolean;
 }
 
-const { source } = Astro.props;
+const { source, bare = false } = Astro.props;
 const inputId = `subscribe-email-${source}`;
 ---
 
-<section class="subscribe" aria-labelledby={`${inputId}-title`}>
-	<h2 class="title" id={`${inputId}-title`}>Get new posts by email</h2>
-	<p class="pitch">
-		I write about AI, verification and building products in global security
-		and media. One email when I publish something new, usually once or twice a
-		month. No spam, unsubscribe anytime.
-	</p>
+<section
+	class="subscribe"
+	aria-labelledby={bare ? undefined : `${inputId}-title`}
+	aria-label={bare ? 'Subscribe by email' : undefined}
+>
+	{
+		!bare && (
+			<>
+				<h2 class="title" id={`${inputId}-title`}>Get new posts by email</h2>
+				<p class="pitch">
+					I write about AI, verification and building products in global
+					security and media. One email when I publish something new, usually
+					once or twice a month. No spam, unsubscribe anytime.
+				</p>
+			</>
+		)
+	}
 	<form action={NEWSLETTER.subscribeAction} method="post" target="_blank" class="form">
 		<label for={inputId} class="sr-only">Email address</label>
 		<input

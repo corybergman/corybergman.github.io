@@ -1,7 +1,7 @@
 ---
 import { SITE_TITLE } from '../consts';
 
-export type NavKey = 'home' | 'writing' | 'projects' | 'speaking' | 'about';
+export type NavKey = 'home' | 'writing' | 'projects' | 'speaking' | 'newsletter' | 'about';
 
 interface Props {
 	active?: NavKey;
@@ -15,6 +15,7 @@ const links: Array<{ href: string; label: string; key: NavKey }> = [
 	{ href: '/writing/', label: 'Writing', key: 'writing' },
 	{ href: '/speaking', label: 'Speaking', key: 'speaking' },
 	{ href: '/projects', label: 'Projects', key: 'projects' },
+	{ href: '/newsletter', label: 'Newsletter', key: 'newsletter' },
 	{ href: '/about', label: 'About', key: 'about' },
 ];
 ---
@@ -27,7 +28,10 @@ const links: Array<{ href: string; label: string; key: NavKey }> = [
 	<nav class="nav">
 		{
 			links.map((link) => (
-				<a href={link.href} class:list={[active === link.key && 'active']}>
+				<a
+					href={link.href}
+					class:list={[active === link.key && 'active', `nav-${link.key}`]}
+				>
 					{link.label}
 				</a>
 			))
@@ -70,11 +74,15 @@ const links: Array<{ href: string; label: string; key: NavKey }> = [
 	}
 
 	@media (max-width: 700px) {
-		/* Five links won't fit a phone row at 14px — a small step down in size
-		   and gap keeps them on one line at 375px wide. */
+		/* Six links won't fit a phone row. Home is dropped here (the name above
+		   already links home) and a small step down in size and gap keeps the
+		   other five on one line at 375px wide. */
 		.nav {
 			font-size: 13px;
 			gap: 14px 13px;
+		}
+		.nav-home {
+			display: none;
 		}
 	}
 </style>

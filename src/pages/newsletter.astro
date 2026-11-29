@@ -1,0 +1,157 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Subscribe from '../components/Subscribe.astro';
+import { postUrl } from '../consts';
+import { pageCard } from '../lib/og-cards';
+
+// The newsletter's own page (2026-11-29): the pitch, the signup form, and the
+// newest posts as a sample of what lands in the inbox. The form is the shared
+// Subscribe card in its `bare` form, since this page supplies the heading and
+// pitch itself.
+const RECENT_COUNT = 5;
+const recent = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, RECENT_COUNT);
+
+const shortDate = (d: Date) =>
+	d.toLocaleDateString('en-us', {
+		month: 'short',
+		day: 'numeric',
+		year: 'numeric',
+		timeZone: 'UTC',
+	});
+---
+
+<BaseLayout
+	title="Newsletter · Cory Bergman"
+	description="Get Cory Bergman's new posts on AI, verification and global security by email. One email per post, usually once or twice a month."
+	variant="sub"
+	active="newsletter"
+	image={pageCard('newsletter')}
+>
+	<div class="page">
+		<h1>Newsletter</h1>
+		<p class="intro">
+			I write about AI, verification and building products in global security
+			and media. Subscribe to get one email when I publish something new,
+			usually once or twice a month. No spam, unsubscribe anytime.
+		</p>
+
+		<Subscribe source="newsletter" bare />
+
+		<p class="note">
+			Prefer a feed reader? There's also an <a href="/rss.xml">RSS feed</a>.
+		</p>
+
+		<h2 class="section">Recent posts</h2>
+		{
+			recent.map((post) => (
+				<article class="row">
+					<p class="date">
+						<time datetime={post.data.pubDate.toISOString()}>
+							{shortDate(post.data.pubDate)}
+						</time>
+					</p>
+					<div>
+						<h3 class="title">
+							<a href={postUrl(post)}>{post.data.title}</a>
+						</h3>
+						<p class="excerpt">{post.data.description}</p>
+					</div>
+				</article>
+			))
+		}
+		<p class="more"><a href="/writing/">Browse the full archive →</a></p>
+	</div>
+</BaseLayout>
+
+<style>
+	.page {
+		max-width: var(--content-max);
+		margin: 35px auto 0; /* matches the home hero top padding */
+	}
+	.page h1 {
+		font-size: 34px;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		margin: 0 0 12px;
+	}
+	.intro {
+		font-size: 16.5px;
+		line-height: 1.7;
+		color: var(--body);
+		margin: 0 0 26px;
+	}
+	.note {
+		font-size: 14px;
+		color: var(--muted);
+		margin: 14px 0 0;
+	}
+	.note a,
+	.more a {
+		color: var(--pine);
+	}
+	.note a {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.note a:hover,
+	.more a:hover {
+		color: var(--pine-hover);
+	}
+	.section {
+		margin: 52px 0 0;
+		padding-bottom: 12px;
+		border-bottom: 1px solid var(--rule);
+		font-size: 14px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--section-label);
+	}
+	.row {
+		display: grid;
+		grid-template-columns: 104px minmax(0, 1fr);
+		gap: 20px;
+		padding: 16px 0;
+		border-bottom: 1px solid var(--rule);
+	}
+	.date {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: 12.5px;
+		line-height: 1.9;
+		color: var(--faint);
+	}
+	.title {
+		margin: 0;
+		font-size: 17px;
+		font-weight: 500;
+		line-height: 1.4;
+		letter-spacing: -0.01em;
+		color: var(--ink);
+		text-wrap: pretty;
+	}
+	.title a:hover {
+		color: var(--pine);
+	}
+	.excerpt {
+		margin: 4px 0 0;
+		font-size: 14.5px;
+		line-height: 1.55;
+		color: var(--excerpt);
+	}
+	.more {
+		margin: 20px 0 0;
+		font-size: 14.5px;
+		font-weight: 500;
+	}
+
+	@media (max-width: 700px) {
+		.row {
+			grid-template-columns: 1fr;
+			gap: 2px;
+		}
+	}
+</style>
