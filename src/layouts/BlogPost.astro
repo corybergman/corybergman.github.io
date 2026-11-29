@@ -1,6 +1,6 @@
 ---
 import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Subscribe from '../components/Subscribe.astro';
@@ -19,7 +19,7 @@ interface Props {
 	updatedDate?: Date;
 	tags?: string[];
 	canonical?: string;
-	// Optional frontmatter OG image; falls back to the generated card.
+	// Optional frontmatter OG image. Otherwise the cover is used, then the generated card.
 	image?: string;
 	prevPost?: { href: string; title: string } | null;
 }
@@ -39,7 +39,12 @@ const {
 	prevPost = null,
 } = Astro.props;
 
-const ogImage = image ?? `/og/${id}.png`;
+// Share image: explicit `image` frontmatter, else the post's cover cropped to
+// 1200x630 JPEG (scrapers handle JPEG more reliably than WebP), else the card.
+const coverShare = cover
+	? await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 })
+	: null;
+const ogImage = image ?? coverShare?.src ?? `/og/${id}.png`;
 ---
 
 <BaseLayout
