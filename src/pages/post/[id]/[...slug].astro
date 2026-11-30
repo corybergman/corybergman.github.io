@@ -14,12 +14,16 @@ export async function getStaticPaths() {
 		.map((post) => {
 			const i = all.indexOf(post);
 			const older = all[i + 1];
+			const newer = all[i - 1];
 			return {
 				params: { id: post.data.tumblrId, slug: post.id },
 				props: {
 					post,
 					prevPost: older
 						? { href: postUrl(older), title: older.data.title }
+						: null,
+					nextPost: newer
+						? { href: postUrl(newer), title: newer.data.title }
 						: null,
 				},
 			};
@@ -28,12 +32,13 @@ export async function getStaticPaths() {
 type Props = {
 	post: CollectionEntry<'blog'>;
 	prevPost: { href: string; title: string } | null;
+	nextPost: { href: string; title: string } | null;
 };
 
-const { post, prevPost } = Astro.props;
+const { post, prevPost, nextPost } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BlogPost {...post.data} id={post.id} prevPost={prevPost}>
+<BlogPost {...post.data} id={post.id} prevPost={prevPost} nextPost={nextPost}>
 	<Content />
 </BlogPost>

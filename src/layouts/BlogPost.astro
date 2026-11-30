@@ -4,7 +4,8 @@ import { Image, getImage } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Subscribe from '../components/Subscribe.astro';
-import { tagSlug } from '../consts';
+import { getCollection } from 'astro:content';
+import { postUrl, tagSlug } from '../consts';
 
 interface Props {
 	id: string;
@@ -14,6 +15,10 @@ interface Props {
 	// Optional cover image under the headline (frontmatter `cover` / `coverAlt`).
 	cover?: ImageMetadata;
 	coverAlt?: string;
+	// Optional credit, shown as a caption under the cover (`coverCredit`).
+	coverCredit?: string;
+	// Optional related posts by id (`related`), listed after the body.
+	related?: string[];
 	description: string;
 	pubDate: Date;
 	updatedDate?: Date;
@@ -22,6 +27,7 @@ interface Props {
 	// Optional frontmatter OG image. Otherwise the cover is used, then the generated card.
 	image?: string;
 	prevPost?: { href: string; title: string } | null;
+	nextPost?: { href: string; title: string } | null;
 }
 
 const {
@@ -30,6 +36,8 @@ const {
 	subtitle,
 	cover,
 	coverAlt = '',
+	coverCredit,
+	related = [],
 	description,
 	pubDate,
 	updatedDate,
@@ -37,7 +45,17 @@ const {
 	canonical,
 	image,
 	prevPost = null,
+	nextPost = null,
 } = Astro.props;
+
+// Resolve `related` ids to links. An id that matches no post fails the build,
+// so a typo can't ship as a silently missing link.
+const allPosts = related.length ? await getCollection('blog') : [];
+const relatedPosts = related.map((relatedId) => {
+	const match = allPosts.find((p) => p.id === relatedId);
+	if (!match) throw new Error(`Post "${id}": related post "${relatedId}" not found`);
+	return { href: postUrl(match), title: match.data.title };
+});
 
 // Share image: explicit `image` frontmatter, else the post's cover cropped to
 // 1200x630 JPEG (scrapers handle JPEG more reliably than WebP), else the card.
@@ -51,7 +69,7 @@ const ogImage = image ?? coverShare?.src ?? `/og/${id}.png`;
 	title={title}
 	description={description}
 	variant="sub"
-	active="home"
+	active="writing"
 	canonical={canonical}
 	image={ogImage}
 	article
@@ -74,20 +92,34 @@ const ogImage = image ?? coverShare?.src ?? `/og/${id}.png`;
 		{subtitle && <p class="subtitle">{subtitle}</p>}
 		{
 			cover && (
-				<Image
-					src={cover}
-					alt={coverAlt}
-					widths={[620, 1240]}
-					sizes="(max-width: 700px) 100vw, 620px"
-					class="cover"
-					loading="eager"
-				/>
+				<figure class="cover-figure">
+					<Image
+						src={cover}
+						alt={coverAlt}
+						widths={[620, 1240]}
+						sizes="(max-width: 700px) 100vw, 620px"
+						class="cover"
+						loading="eager"
+					/>
+					{coverCredit && <figcaption>{coverCredit}</figcaption>}
+				</figure>
 			)
 		}
 
 		<div class="body">
 			<slot />
 		</div>
+
+		{
+			relatedPosts.length > 0 && (
+				<aside class="related">
+					<span class="related-label">Related</span>
+					{relatedPosts.map((r) => (
+						<a href={r.href}>{r.title}</a>
+					))}
+				</aside>
+			)
+		}
 
 		{
 			tags.length > 0 && (
@@ -105,15 +137,30 @@ const ogImage = image ?? coverShare?.src ?? `/og/${id}.png`;
 			<Subscribe source="post" />
 		</div>
 
-		<nav class="post-nav">
-			{
-				prevPost ? (
-					<a href={prevPost.href}>← {prevPost.title}</a>
-				) : (
-					<span />
-				)
-			}
-			<a href="/" class="all">All posts</a>
+		<nav class="post-nav" aria-label="More posts">
+			<div class="post-nav-row">
+				{
+					prevPost ? (
+						<a href={prevPost.href} class="prev">
+							<span class="nav-label">← Previous</span>
+							<span class="nav-title">{prevPost.title}</span>
+						</a>
+					) : (
+						<span />
+					)
+				}
+				{
+					nextPost ? (
+						<a href={nextPost.href} class="next">
+							<span class="nav-label">Next →</span>
+							<span class="nav-title">{nextPost.title}</span>
+						</a>
+					) : (
+						<span />
+					)
+				}
+			</div>
+			<a href="/writing/" class="all">All posts</a>
 		</nav>
 	</article>
 </BaseLayout>
@@ -155,13 +202,22 @@ const ogImage = image ?? coverShare?.src ?? `/og/${id}.png`;
 		text-wrap: pretty;
 	}
 
+	.cover-figure {
+		margin: 0 0 32px;
+	}
 	.cover {
 		display: block;
 		width: 100%;
 		height: auto;
-		margin: 0 0 32px;
 		border-radius: 8px;
 		filter: var(--photo-filter);
+	}
+	.cover-figure figcaption {
+		margin-top: 8px;
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		letter-spacing: 0.02em;
+		color: var(--faint);
 	}
 
 	/* Post body — targets the rendered markdown. */
@@ -172,6 +228,11 @@ const ogImage = image ?? coverShare?.src ?? `/og/${id}.png`;
 	}
 	.body :global(p) {
 		margin: 0 0 22px;
+	}
+	/* Bold reads a step brighter than body text, so bolded lead-ins scan. */
+	.body :global(strong) {
+		color: var(--ink);
+		font-weight: 600;
 	}
 	.body :global(h2) {
 		font-size: 22px;
@@ -259,6 +320,32 @@ const ogImage = image ?? coverShare?.src ?? `/og/${id}.png`;
 		padding: 0;
 	}
 
+	.related {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		margin-top: 36px;
+		padding-top: 22px;
+		border-top: 1px solid var(--rule);
+		font-size: 15px;
+		line-height: 1.5;
+	}
+	.related-label {
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--section-label);
+	}
+	.related a {
+		color: var(--pine);
+	}
+	.related a:hover {
+		color: var(--pine-hover);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
 	.tags {
 		display: flex;
 		gap: 10px;
@@ -280,18 +367,60 @@ const ogImage = image ?? coverShare?.src ?? `/og/${id}.png`;
 	}
 
 	.post-nav {
-		display: flex;
-		justify-content: space-between;
-		gap: 24px;
 		border-top: 1px solid var(--rule);
 		margin-top: 48px;
 		padding-top: 24px;
 		font-size: 14px;
+	}
+	.post-nav-row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 32px;
+	}
+	.post-nav-row a {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+	}
+	.post-nav-row .next {
+		text-align: right;
+	}
+	.nav-label {
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--faint);
+	}
+	.nav-title {
+		font-size: 14.5px;
+		line-height: 1.45;
 		color: var(--muted);
+		text-wrap: pretty;
+	}
+	.post-nav-row a:hover .nav-title {
+		color: var(--pine);
 	}
 	.post-nav .all {
+		display: inline-block;
+		margin-top: 24px;
 		color: var(--pine-2);
 		font-weight: 500;
-		flex-shrink: 0;
+	}
+	.post-nav .all:hover {
+		color: var(--pine-hover);
+	}
+
+	@media (max-width: 700px) {
+		.post-nav-row {
+			grid-template-columns: 1fr;
+			gap: 20px;
+		}
+		.post-nav-row .next {
+			text-align: left;
+		}
+		.post-nav-row > span {
+			display: none;
+		}
 	}
 </style>

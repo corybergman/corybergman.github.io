@@ -18,6 +18,11 @@ const blog = defineCollection({
 			// the home page's "Latest post" card. `coverAlt` is its alt text.
 			cover: asset().optional(),
 			coverAlt: z.string().optional(),
+			// Optional credit shown as a small caption under the cover.
+			coverCredit: z.string().optional(),
+			// Optional related posts, by post id (the filename without .md). Shown
+			// as a "Related" block at the end of the post.
+			related: z.array(z.string()).default([]),
 			// Transform string to Date object
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
