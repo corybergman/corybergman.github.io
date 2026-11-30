@@ -229,6 +229,17 @@ const ogImage = image ?? coverShare?.src ?? `/og/${id}.png`;
 	.body :global(p) {
 		margin: 0 0 22px;
 	}
+	/* Lede: the opening paragraph runs a little larger and brighter. When a
+	   post opens with an image, the paragraph after it gets the treatment.
+	   Italic-only notes and captions are skipped. */
+	.body > :global(p:first-child:not(:has(img)):not(:has(> em:only-child))),
+	.body > :global(p:first-child:has(img) + p:not(:has(img)):not(:has(> em:only-child))) {
+		font-size: 19px;
+		line-height: 1.65;
+		letter-spacing: -0.005em;
+		color: var(--ink);
+		margin-bottom: 26px;
+	}
 	/* Bold reads a step brighter than body text, so bolded lead-ins scan. */
 	.body :global(strong) {
 		color: var(--ink);
