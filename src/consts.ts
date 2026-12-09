@@ -40,6 +40,7 @@ export const SOCIAL = {
 	x: 'https://x.com/corybe',
 	bluesky: 'https://bsky.app/profile/corybe.com',
 	threads: 'https://www.threads.com/@corybe',
+	facebook: 'https://www.facebook.com/cbergman',
 	linkedin: 'https://www.linkedin.com/in/corybergman/',
 	github: 'https://github.com/corybergman',
 	email: 'mailto:blog+corybergman@gmail.com',
