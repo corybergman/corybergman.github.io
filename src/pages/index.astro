@@ -22,7 +22,7 @@ const RECENT_COUNT = 5;
 
 // Phones get the About page's square face crop instead of the head-and-shoulders
 // portrait: at thumbnail size the wider shot leaves the face too small.
-const desktopPortrait = await getImage({ src: portrait, widths: [295, 590] });
+const desktopPortrait = await getImage({ src: portrait, widths: [295, 590, 1173] });
 const phonePortrait = await getImage({
 	src: faceCrop,
 	widths: [112, 224, 336],
@@ -32,6 +32,18 @@ const posts = (await getCollection('blog'))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, RECENT_COUNT);
 const [featured, ...rest] = posts;
+
+// "Now" panel (2026-12-12): the mono ~/cory/now block under the hero. Rows are
+// hand-edited (Cory's words), except "writing", which follows the newest post.
+// Bump NOW_UPDATED whenever a row changes.
+const now: Array<{ key: string; value: string; href?: string }> = [
+	{ key: 'building', value: 'Factal stuff shhh' },
+	{ key: 'writing', value: featured.data.title, href: postUrl(featured) },
+	{ key: 'speaking', value: 'Nothing on the holiday docket', href: '/speaking' },
+	{ key: 'models', value: 'Neon and Claude, but testing the new Astra 6.3' },
+	{ key: 'tools', value: 'Claude Code, Antigravity, Codex, Grok Bot' },
+];
+const NOW_UPDATED = 'Dec 2026';
 ---
 
 <BaseLayout
@@ -56,10 +68,9 @@ const [featured, ...rest] = posts;
 				class="portrait-phone"
 				decoding="async"
 			/>
-			<h1>Hi, I’m Cory.</h1>
+			<h1>Getting the facts right in an AI world.</h1>
 			<p class="lede">
-				I build AI products for global security teams to keep people safe. I’m
-				also a journalist who believes in getting the facts right. I spend a lot
+				Hi, I’m Cory. I build AI products for global security teams to keep people safe. I spend a lot
 				of time thinking about the interplay of AI and human judgment,
 				especially when lives are on the line.
 			</p>
@@ -84,7 +95,7 @@ const [featured, ...rest] = posts;
 			<img
 				src={desktopPortrait.src}
 				srcset={desktopPortrait.srcSet.attribute}
-				sizes="295px"
+				sizes="(max-width: 700px) 112px, 560px"
 				width={desktopPortrait.attributes.width}
 				height={desktopPortrait.attributes.height}
 				alt="Cory Bergman"
@@ -93,6 +104,25 @@ const [featured, ...rest] = posts;
 				decoding="async"
 			/>
 		</picture>
+	</section>
+
+	<section class="now" aria-labelledby="now-label">
+		<div class="now-bar">
+			<span id="now-label">~/cory/now</span>
+			<span>updated {NOW_UPDATED}</span>
+		</div>
+		<dl class="now-rows">
+			{
+				now.map((row) => (
+					<div class="now-row">
+						<dt>{row.key}</dt>
+						<dd>
+							{row.href ? <a href={row.href}>{row.value}</a> : row.value}
+						</dd>
+					</div>
+				))
+			}
+		</dl>
 	</section>
 
 	{/* Speaking card: commented out 2026-11-27 while there are no upcoming events.
@@ -266,8 +296,16 @@ const [featured, ...rest] = posts;
 	   size clamps to max-width and the photo wraps onto its own row. */
 	/* The <picture> wrapper is layout-transparent so the img stays the flex
 	   (and, on phones, grid) item. */
+	/* 2026-12-12: the frame is the flex item and clips a zoomed-in photo, so
+	   the shot reads as a casual close-up instead of a studio portrait. */
 	.portrait-frame {
-		display: contents;
+		flex: 0 1 250px;
+		min-width: 0;
+		max-width: 295px;
+		height: 225px;
+		border-radius: 12px;
+		overflow: hidden;
+		display: block;
 	}
 	/* <source> never renders, but if anything gives it a box it becomes an
 	   empty flex item and adds a second 52px gap. */
@@ -275,18 +313,63 @@ const [featured, ...rest] = posts;
 		display: none;
 	}
 	.portrait {
-		flex: 0 1 250px;
-		min-width: 0;
 		width: 100%;
-		max-width: 295px;
-		height: 225px;
+		height: 100%;
 		object-fit: cover;
 		object-position: 50% 8%;
-		border-radius: 12px;
 		filter: var(--photo-filter);
 		display: block;
+		transform: translate(14px, 9px) scale(1.9);
+		transform-origin: 52% 30%;
 	}
 
+	/* Now panel ---------------------------------------------------------------- */
+	.now {
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: var(--card-bg);
+		font-family: var(--font-mono);
+		overflow: hidden;
+		margin-bottom: 40px;
+	}
+	.now-bar {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 10px 18px;
+		border-bottom: 1px solid var(--rule);
+		font-size: 12px;
+		color: var(--faint);
+	}
+	.now-bar > span:first-child {
+		color: var(--pine);
+	}
+	.now-rows {
+		margin: 0;
+		padding: 6px 18px;
+	}
+	.now-row {
+		display: grid;
+		grid-template-columns: 110px minmax(0, 1fr);
+		gap: 18px;
+		padding: 10px 0;
+		border-bottom: 1px dashed var(--rule);
+		font-size: 13.5px;
+		line-height: 1.5;
+	}
+	.now-row:last-child {
+		border-bottom: 0;
+	}
+	.now-row dt {
+		color: var(--faint);
+	}
+	.now-row dd {
+		margin: 0;
+		color: var(--ink);
+	}
+	.now-row dd a:hover {
+		color: var(--pine);
+	}
 	/* Latest-post card ------------------------------------------------------- */
 	/* The page's one enclosed block: same shell the speaking card uses, with a
 	   blue rule down the left edge to mark it as the lead item. */
@@ -458,7 +541,7 @@ const [featured, ...rest] = posts;
 		.hero {
 			display: block;
 		}
-		.portrait {
+		.portrait-frame {
 			display: none;
 		}
 		.portrait-phone {
@@ -477,6 +560,10 @@ const [featured, ...rest] = posts;
 		.speaking,
 		.featured {
 			padding: 26px 22px;
+		}
+		.now-row {
+			grid-template-columns: 84px minmax(0, 1fr);
+			gap: 12px;
 		}
 		.featured-cover {
 			margin: -26px -22px 22px;
