@@ -37,26 +37,36 @@ const recentEvents: Array<{
 	{ title: 'The AI-powered intelligence analyst', date: 'June 2024', context: 'AIRIP annual meeting' },
 ];
 
-// Speaking topics, shown between the photo and the events. Copy is Cory's.
-const topics: Array<{ title: string; description: string }> = [
+// Speaking topics (2026-12-12): named talks, each with a format/audience
+// label and one line on what the audience leaves with. Drafted by Claude from
+// Cory's 2026 events and posts, then edited and approved by Cory.
+const topics: Array<{ label: string; title: string; description: string }> = [
 	{
-		title: 'Putting AI to work in global security',
+		label: 'Keynote · Security leaders',
+		title: 'The analyst’s job after AI',
 		description:
-			'Practical tactics, tips and best practices to ensure teams are using AI securely.',
+			'What AI now does well in intelligence work – and where it still struggles.',
 	},
 	{
-		title: 'Knowing what to trust when the stakes are high',
-		description:
-			'Spotting AI-generated media, checking sources and avoiding hidden errors.',
+		label: 'Workshop · Security teams',
+		title: 'Building security workflows',
+		description: 'How to leverage AI tools and agents to streamline your work.',
 	},
 	{
-		title: 'Human judgment in an increasingly automated world',
+		label: 'Workshop · Intel teams',
+		title: 'Verify the machine',
 		description:
-			'Validating AI, evaluating security stacks and balancing AI and human work.',
+			'How to validate and audit AI output before it reaches a decision-maker.',
+	},
+	{
+		label: 'Workshop · Any team',
+		title: 'Spot the fake',
+		description:
+			'Hands-on practice identifying AI-generated video and media.',
 	},
 ];
 
-// Sample clip, linked as one text line under the pitch. (A click-to-play
+// Sample clip, linked from the "See me in action" button in the call-to-action. (A click-to-play
 // embed was mocked up 2026-11-28 and dropped: the YouTube thumbnail is a slide.)
 const video = {
 	url: 'https://www.youtube.com/watch?v=YN01YIqFx70',
@@ -95,32 +105,35 @@ const video = {
 		<p class="pitch">
 			While most industry conversations about AI focus on the broader risk
 			landscape, my talks combine real examples, practical methods and concrete
-			takeaways. I offer keynotes, hands-on workshops, fireside conversations and
-			team training, tailored to your audience and experience with AI.
-		</p>
-
-		<p class="pitch">
-			To see me in action, watch <a href={video.url}>{video.label}</a>{video.rest}.
+			takeaways. In addition to keynotes and panels, I also hold individualized
+			workshops and training sessions for Fortune 500 corporate security teams.
 		</p>
 
 		<section class="topics">
 			<h2 class="section first">Topics</h2>
-			<ul class="entries">
+			<ul class="entries talks">
 				{
 					topics.map((t) => (
-						<li class="entry">
+						<li class="entry talk">
+							<span class="talk-label">{t.label}</span>
 							<span class="entry-title">{t.title}</span>
 							<p class="entry-desc">{t.description}</p>
 						</li>
 					))
 				}
 			</ul>
-			<p class="cta">
-				Planning an event? <a href={SPEAKING_EMAIL}>Email me →</a>
-				<span class="cta-alt">
-					You can read <a href="/about">more about my background</a> and find me
-					on <a href={SOCIAL.linkedin}>LinkedIn</a>.
-				</span>
+		</section>
+
+		<section class="cta">
+			<h2 class="cta-head">Planning an event?</h2>
+			<p class="cta-lede">Tell me about your audience and I’ll suggest a format.</p>
+			<div class="cta-actions">
+				<a href={SPEAKING_EMAIL} class="btn btn-primary">Email me →</a>
+				<a href={video.url} class="btn btn-ghost">See me in action →</a>
+			</div>
+			<p class="cta-alt">
+				You can read <a href="/about">more about my background</a> and find me
+				on <a href={SOCIAL.linkedin}>LinkedIn</a>.
 			</p>
 		</section>
 
@@ -248,25 +261,104 @@ const video = {
 	.topics .section.first {
 		margin-top: 0;
 	}
-	.cta {
-		margin: 28px 0 0;
-		padding: 20px 0 0;
-		border-top: 1px solid var(--rule);
-		font-size: 16px;
-		line-height: 1.6;
-		color: var(--ink);
+	/* Named talks: label, title, takeaway, split by dashed rules */
+	.entries.talks {
+		gap: 0;
 	}
-	.cta a {
+	.talk {
+		padding: 18px 0;
+		border-bottom: 1px dashed var(--rule);
+	}
+	.talk:first-child {
+		padding-top: 0;
+	}
+	.talk:last-child {
+		border-bottom: 0;
+		padding-bottom: 0;
+	}
+	.talk-label {
+		display: block;
+		margin-bottom: 7px;
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
 		color: var(--pine);
 	}
-	.cta a:hover {
-		color: var(--pine-hover);
+	.talk .entry-title {
+		font-size: 19px;
+	}
+	/* The inquiry call-to-action is its own block under the topics
+	   card, with a pine left rule (same marker as the home Latest post card)
+	   and two buttons: email, and the sample clip. */
+	.cta {
+		margin: 20px 0 0;
+		padding: 26px 28px 24px;
+		border: 1px solid var(--rule);
+		border-left: 3px solid var(--pine);
+		border-radius: 6px;
+		background: var(--card-bg);
+	}
+	.cta-head {
+		margin: 0;
+		font-size: 24px;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1.25;
+		color: var(--ink);
+	}
+	.cta-lede {
+		margin: 6px 0 0;
+		font-size: 15.5px;
+		line-height: 1.6;
+		color: var(--excerpt);
+	}
+	.cta-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 20px;
+	}
+	.btn {
+		display: inline-block;
+		padding: 11px 18px;
+		border: 1px solid var(--pine);
+		border-radius: 4px;
+		font-family: var(--font-mono);
+		font-size: 12.5px;
+		font-weight: 500;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		line-height: 1.2;
+	}
+	.btn-primary {
+		background: var(--pine);
+		color: var(--page);
+	}
+	.btn-primary:hover {
+		background: var(--pine-hover);
+		border-color: var(--pine-hover);
+		color: var(--page);
+	}
+	.btn-ghost {
+		border-color: var(--outline);
+		color: var(--ink);
+	}
+	.btn-ghost:hover {
+		border-color: var(--pine);
+		color: var(--pine);
 	}
 	.cta-alt {
-		display: block;
+		margin: 18px 0 0;
 		font-size: 14px;
 		color: var(--muted);
-		margin-top: 2px;
+	}
+	.cta-alt a {
+		color: var(--pine);
+	}
+	.cta-alt a:hover {
+		color: var(--pine-hover);
 	}
 	.section {
 		font-size: 14px;
