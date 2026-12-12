@@ -299,10 +299,11 @@ const NOW_UPDATED = 'Dec 2026';
 	/* 2026-12-12: the frame is the flex item and clips a zoomed-in photo, so
 	   the shot reads as a casual close-up instead of a studio portrait. */
 	.portrait-frame {
-		flex: 0 1 250px;
+		/* 208×196 since 2026-12-12 (was 250×225; Cory wanted it smaller). */
+		flex: 0 0 208px;
 		min-width: 0;
-		max-width: 295px;
-		height: 225px;
+		width: 208px;
+		height: 196px;
 		border-radius: 12px;
 		overflow: hidden;
 		display: block;
@@ -319,7 +320,7 @@ const NOW_UPDATED = 'Dec 2026';
 		object-position: 50% 8%;
 		filter: var(--photo-filter);
 		display: block;
-		transform: translate(14px, 9px) scale(1.9);
+		transform: translate(5.6%, 4%) scale(1.9);
 		transform-origin: 52% 30%;
 	}
 
