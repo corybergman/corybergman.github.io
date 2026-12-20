@@ -7,13 +7,13 @@ coverAlt: 'Glowing stacked ridgelines for shootings and earthquakes: shootings s
 tags: ['ai', 'factal']
 ---
 
-It started with a simple Codex prompt while I was taking the new Astra 6.3 for a test run:
+It started with a simple Codex prompt while I was taking the new Astra 6.3 model for a test run:
 
-> “Take a look at the [Factal API](https://www.factal.com/solutions/security-ai-safety-data/) and docs, and brainstorm with me what we could visualize with lines and patterns that would make a nice LinkedIn post.”
+> “Take a look at the Factal API and docs, and brainstorm with me what we could visualize with lines and patterns that would make a nice LinkedIn post to illustrate your capabilities.”
 
 The model suggested a visualization inspired by Joy Division’s iconic *Unknown Pleasures* album cover, mapping the rhythm of critical events over 72 hours.
 
-Since Factal’s verified data focuses on new developments, rather than the volume of social media posts or news coverage, it offers a unique window into the pace and progression of a crisis.
+Since Factal’s [verified incident data](https://www.factal.com/solutions/security-ai-safety-data/) focuses on new developments, rather than the volume of social media posts or news coverage, it offers a unique window into the pace and progression of a crisis.
 
 A few minutes later, it was done.
 
