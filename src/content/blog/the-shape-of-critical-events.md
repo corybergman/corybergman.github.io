@@ -2,12 +2,14 @@
 title: "The shape of critical events"
 description: "A quick AI experiment turned 39 incidents from Factal’s API into a picture of how crises unfold over 72 hours."
 pubDate: 'Dec 20 2026'
+cover: '../../assets/posts/shape-of-critical-events-cover.webp'
+coverAlt: 'Glowing stacked ridgelines for shootings and earthquakes: shootings spike early and flatten, while earthquakes spike and then trail off slowly.'
 tags: ['ai', 'factal']
 ---
 
-It started with a simple prompt while I was taking the new Astra 6.3 for a test run:
+It started with a simple Codex prompt while I was taking the new Astra 6.3 for a test run:
 
-> “Take a look at the Factal API and docs, and brainstorm with me what we could visualize with lines and patterns that would make a nice LinkedIn post.”
+> “Take a look at the [Factal API](https://www.factal.com/solutions/security-ai-safety-data/) and docs, and brainstorm with me what we could visualize with lines and patterns that would make a nice LinkedIn post.”
 
 The model suggested a visualization inspired by Joy Division’s iconic *Unknown Pleasures* album cover, mapping the rhythm of critical events over 72 hours.
 
@@ -23,7 +25,7 @@ Each horizontal line represents 72 hours of activity, grouped by incident type. 
 
 Shootings tend to unfold rapidly, with the immediate threat often subsiding within minutes or hours. Across the 12 shootings Astra examined, 86% of updates came in the first six hours of the selected periods.
 
-Major earthquakes share that initial burst, but there’s a much longer tail. As reports filter in from affected communities, the extent of the damage becomes clearer. Rescue efforts take time, and aftershocks can continue for days.
+Major earthquakes share that initial burst, but there’s a much longer tail. As reports filter in from affected communities, the extent of the damage becomes clearer. Rescue efforts take time, and aftershocks can continue for days. Smaller quakes resolve quickly.
 
 Wildfires are more dynamic. They can quiet down overnight and roar back to life the next day. Only 23% of updates in the wildfire sample came in the first six hours.
 
