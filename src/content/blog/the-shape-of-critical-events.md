@@ -23,7 +23,7 @@ It drew from 39 incidents in 2026, including the White House Correspondents’ D
 
 Each horizontal line represents 72 hours of activity, grouped by incident type. The higher the peak, the greater the frequency of verified updates.
 
-Shootings tend to unfold rapidly, with the immediate threat often subsiding within minutes or hours. Across the 12 shootings Astra examined, 86% of updates came in the first six hours of the selected periods.
+Shootings tend to unfold rapidly, with the immediate threat often subsiding within minutes or hours. Across the 12 shootings Astra examined, 86% of updates came in the first six hours.
 
 Major earthquakes share that initial burst, but there’s a much longer tail. As reports filter in from affected communities, the extent of the damage becomes clearer. Rescue efforts take time, and aftershocks can continue for days. Smaller quakes resolve quickly.
 
